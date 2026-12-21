@@ -25,9 +25,11 @@ pnpm axe label            # the code inputs
 pnpm axe color-contrast   # the "Configured" status
 ```
 
-`pnpm axe` signs up a new user for each run, through the user `dev@example.com` / `test` created on
-first start, then goes through the setup view, the account view, the remove dialog and the verify
-view, in the light and dark themes. It can be run again as is.
+`pnpm axe` signs up a new user for each run, then goes through the setup view, the account view,
+the remove dialog and the verify view, in the light and dark themes. It can be run again as is,
+whatever state the database is in. For that, and only that, `src/collections/Users.ts` lets anyone
+sign up. The user `dev@example.com` / `test`, created on first start, is there to look around by
+hand.
 
 ## What you see with payload-totp 3.0.7
 

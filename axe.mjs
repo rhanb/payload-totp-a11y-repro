@@ -7,15 +7,11 @@ const rules = process.argv.slice(2).length ? process.argv.slice(2) : ['label', '
 const email = `run-${Date.now()}@example.com`
 const password = 'test'
 
-const post = async (path, body, token) =>
-  fetch(`${base}/api${path}`, {
-    body: JSON.stringify(body),
-    headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `JWT ${token}` }) },
-    method: 'POST',
-  })
-
-const { token } = await (await post('/users/login', { email: 'dev@example.com', password })).json()
-const response = await post('/users', { email, password }, token)
+const response = await fetch(`${base}/api/users`, {
+  body: JSON.stringify({ email, password }),
+  headers: { 'Content-Type': 'application/json' },
+  method: 'POST',
+})
 if (!response.ok) {
   throw new Error(`Could not create ${email}: ${response.status} ${await response.text()}`)
 }
